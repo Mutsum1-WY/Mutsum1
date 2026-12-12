@@ -19,8 +19,16 @@
     <description>Mutsum1 的个人文章归档 · PERSONAL ARCHIVE</description>
     <language>zh-CN</language>
     <copyright>Mutsum1</copyright>
-    <lastBuildDate>Mon, 21 Sep 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0800</lastBuildDate>
     <atom:link href="https://mutsum1-wy.github.io/Mutsum1/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>北邮记（三）</title>
+      <link>https://mutsum1-wy.github.io/Mutsum1/2026/%E5%8C%97%E9%82%AE%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89/index.html</link>
+      <guid isPermaLink="true">https://mutsum1-wy.github.io/Mutsum1/2026/%E5%8C%97%E9%82%AE%E8%AE%B0%EF%BC%88%E4%B8%89%EF%BC%89/index.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0800</pubDate>
+      <description>假面虚饰，君似空华</description>
+    </item>
 
     <item>
       <title>北邮记（二）</title>

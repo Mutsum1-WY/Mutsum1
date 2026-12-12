@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="北邮记（三） · 假面虚饰，君似空华 · Rain Pages 个人文章" />
+  <title>北邮记（三） · Rain Pages</title>
+  <script>try { if (localStorage.getItem('rainpages.theme.v1') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23bfdbfe'/%3E%3Cstop offset='1' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M50 4C34 24 18 42 18 62a32 32 0 0 0 64 0C82 42 66 24 50 4z' transform='translate(7 13) scale(.62)'/%3E%3Cpath d='M50 4C34 24 18 42 18 62a32 32 0 0 0 64 0C82 42 66 24 50 4z' transform='translate(56 55) scale(.42)'/%3E%3Cpath d='M50 4C34 24 18 42 18 62a32 32 0 0 0 64 0C82 42 66 24 50 4z' transform='translate(68 18) scale(.26)'/%3E%3C/g%3E%3Cellipse cx='30' cy='46' rx='4.5' ry='7' fill='%23ffffff' opacity='0.35'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f2f2f7;
+      --panel: #ffffff;
+      --panel-glass: rgba(255, 255, 255, 0.78);
+      --ink: #1c1c1e;
+      --muted: rgba(60, 60, 67, 0.68);
+      --faint: rgba(60, 60, 67, 0.38);
+      --line: rgba(60, 60, 67, 0.12);
+      --fill: rgba(120, 120, 128, 0.12);
+      --fill-hover: rgba(120, 120, 128, 0.18);
+      --accent: #007aff;
+      --sans: "Chill Round Gothic", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Rounded", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+      --serif: Georgia, "Chill Round Gothic", "Noto Serif SC", "Songti SC", "STSong", SimSun, serif;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+      --shadow: 0 2px 10px rgba(0, 0, 0, .04), 0 1px 3px rgba(0, 0, 0, .03);
+    }
+    /* 夜间模式（与主页一致：iOS Dark Mode） */
+    html.dark {
+      color-scheme: dark;
+      --bg: #000000;
+      --panel: #1c1c1e;
+      --panel-glass: rgba(28, 28, 30, 0.78);
+      --ink: #ffffff;
+      --muted: rgba(235, 235, 245, 0.68);
+      --faint: rgba(235, 235, 245, 0.38);
+      --line: rgba(84, 84, 88, 0.48);
+      --fill: rgba(120, 120, 128, 0.24);
+      --fill-hover: rgba(120, 120, 128, 0.34);
+      --accent: #0a84ff;
+      --shadow: 0 2px 12px rgba(0, 0, 0, .35), 0 1px 3px rgba(0, 0, 0, .25);
+    }
+    * { box-sizing: border-box; }
+    html { height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      flex: none;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: var(--panel-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -.01em;
+    }
+    .brand-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #5ac8fa, var(--accent));
+      box-shadow: 0 1px 3px rgba(0, 122, 255, .28);
+    }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--fill);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background .15s, color .15s, transform .18s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .theme-btn:hover { background: var(--fill-hover); color: var(--accent); }
+    .theme-btn:active { transform: scale(0.92); }
+    .theme-icon { width: 16px; height: 16px; }
+    .theme-btn .theme-icon-sun { display: none; }
+    html.dark .theme-btn .theme-icon-sun { display: block; }
+    html.dark .theme-btn .theme-icon-moon { display: none; }
+    .back-link {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--fill);
+      text-decoration: none;
+      transition: background .15s, transform .18s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .back-link:hover { background: var(--fill-hover); }
+    .back-link:active { transform: scale(0.95); }
+
+    /* 内容区占满剩余可视高度，卡片垂直居中 */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    article {
+      width: 100%;
+      max-width: 920px;
+      padding: 72px 80px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .meta {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: .06em;
+    }
+    h1 {
+      margin: 20px 0 38px;
+      font-family: var(--serif);
+      font-size: 52px;
+      line-height: 1.25;
+      letter-spacing: -.01em;
+    }
+    .body {
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 2;
+      color: var(--muted);
+    }
+    .body p { margin: 0; text-indent: 2em; }   /* 自然段首行缩进两字符 */
+
+    /* 页脚固定在可视区域底部 */
+    footer {
+      flex: none;
+      width: 100%;
+      padding: 20px 24px;
+      background: var(--panel);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 0 14px; }
+      .brand-sub { display: none; }
+      article { padding: 32px 22px; border-radius: 18px; }
+      h1 { font-size: 34px; }
+      .body { font-size: 17px; }
+      footer { flex-direction: column; gap: 8px; }
+    }
+  </style>
+  <!-- 圆润字体（Chill 圆体，本地自托管） -->
+  <link rel="stylesheet" href="../../src/fonts.css?v=1.3.1" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../index.html">
+      <span class="brand-dot"></span>
+      <span>Rain Pages</span>
+      <span class="brand-sub">PERSONAL ARCHIVE</span>
+    </a>
+    <div class="topbar-right">
+      <a class="back-link" href="../../index.html">← 返回文章库</a>
+      <button class="theme-btn" id="themeBtn" type="button" title="切换夜间模式" aria-label="切换夜间模式">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <div class="meta">2026-12-13 · RAIN PAGES ARCHIVE</div>
+      <h1>北邮记（三）</h1>
+      <div class="body">
+        <p>说实话，我也不知道这篇随笔应该写什么。</p>
+        <p>但是都开头了，总比什么都不写强。</p>
+        <p>总感觉陷入了一种不知道做什么的状态。要是说有什么可以做的话，倒是可以每天都写构造的线代和数分。</p>
+        <p>但是这么做和高中又有什么区别呢？所以我不再往这方面想，毕竟数学是给天赋异禀之人玩的游戏，显然我并不适合（或者说，做不到短时高成果的学习）。</p>
+        <p>所以我在想办法学点新的东西，比如怎么接bot，linux怎么用，以及一些暂且未知有什么作用的知识。</p>
+        <p>真的叫学习吗，忍俊不禁了（笑）。</p>
+        <p>写这篇随笔的时候我在看http到底是什么和学golang，哪怕让gemini帮我把一些看不懂的其他语言代码翻译成比较直白好理解的c++语言，其实我也才是堪堪理解。</p>
+        <p>我并不认为我有多会写cpp，但这是我为数不多掌握的还说得过去的语言了。</p>
+        <p>说到这里记得听TOPKINGCREAM。感激不尽。</p>
+        <p>好，继续。其实我已经错过了三节机器学习的课，但是还好，下周五有一次补验收，还有挽救的机会。</p>
+        <p>其实在linux上跑代码感觉要比Windows好很多啊，不用折腾乱七八糟的配置文件和环境。所以我给台式机装了ssh和wsl，以后出去要用性能比较好的linux就直接跑ssh了，虽然我有服务器但是性能一言难尽，很明显只能用来跑一些体量比较小的代码。</p>
+        <p>我觉得学习很重要的一个方面就是正反馈，如果缺少了正反馈，那么学起来感觉是很枯燥的。我很想学一些比较有意思的知识，但是局限于碳基小模型可怜的显存大小，很明显只能慢慢磨了。</p>
+        <p>说起来应该离期末只有一个月了，还得想办法应付期末啊。我真的要想办法一手抓......一手抓......吗。</p>
+        <p>我倒是很想在明年的暑假有一段实习经历，但是应该没有人愿意招一个屁事不会的大一新生啊。只好阴间再见嘞👋。</p>
+        <p>老实说我在北邮过的还算很舒适，暖气真的很强大啊。但是未免也会让我感到和其他人的差距也太大，也许我是本质笨比。</p>
+        <p>到头来我其实不是不愿意写这篇随笔，只是我因为不知道做什么而感到迷茫，所以没有兴致写罢了。</p>
+        <p>所以有人能丢我点活干吗，感激不尽了。</p>
+        <p>开个玩笑，但是真的有什么能让我干的活的话也可以告诉我。</p>
+        <p>有的时候就是这样，我在别人眼里或许只是个笨比，还是个半瓶水晃荡的笨比。</p>
+        <p>我不断的尝试新的东西，试图把自己的能力不停扩大，但是可能最终只是原地踏步。</p>
+        <p>会不会太悲观了？无所谓，感觉人生大半时间都在悲观，悲观这一两天也没什么。</p>
+        <p>此刻我仿佛觉得我处于dev1ce在nip时期，niko处于blast香港时期，京介被下放时期，玩机器登山时期。。。</p>
+        <p>如果这篇随笔让你读得津津有味，那也算一点荣幸，不知道下一篇随笔又是何时。</p>
+        <p>也许是明年再见咯。</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>For wish, for blessing</span>
+    <a href="../../index.html">回到文章库 ↑</a>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('themeBtn');
+      if (!btn) return;
+      function sync() {
+        var dark = document.documentElement.classList.contains('dark');
+        var tip = dark ? '切换白天模式' : '切换夜间模式';
+        btn.title = tip;
+        btn.setAttribute('aria-label', tip);
+      }
+      sync();
+      btn.addEventListener('click', function () {
+        var dark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', dark);
+        try { localStorage.setItem('rainpages.theme.v1', dark ? 'dark' : 'light'); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>
